@@ -35,17 +35,14 @@ const CONTACT_ITEMS = [
 
 const INITIAL = { name: '', email: '', subject: '', message: '' }
 
-/**
- * "Contacto" section.
- * Left column: contact info cards.
- * Right column: contact form with client-side validation and a success state.
- * (No backend — wire up to your preferred service: EmailJS, Formspree, etc.)
- */
+const FORMSPREE_URL = 'https://formspree.io/f/xeelwpdw'
+
 export default function Contact() {
   const [fields, setFields]   = useState(INITIAL)
   const [errors, setErrors]   = useState({})
   const [sent,   setSent]     = useState(false)
   const [loading, setLoading] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   /* ── Validation ─────────────────────────────────────── */
   const validate = () => {
@@ -59,20 +56,32 @@ export default function Contact() {
   }
 
   /* ── Submit handler ─────────────────────────────────── */
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const e2 = validate()
     if (Object.keys(e2).length) { setErrors(e2); return }
 
     setErrors({})
+    setSubmitError(false)
     setLoading(true)
 
-    // Simulated send delay — replace this with your real service call
-    setTimeout(() => {
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields),
+      })
+      if (res.ok) {
+        setSent(true)
+        setFields(INITIAL)
+      } else {
+        setSubmitError(true)
+      }
+    } catch {
+      setSubmitError(true)
+    } finally {
       setLoading(false)
-      setSent(true)
-      setFields(INITIAL)
-    }, 1400)
+    }
   }
 
   const handleChange = (e) => {
@@ -289,6 +298,12 @@ export default function Contact() {
                         </>
                       )}
                     </button>
+
+                    {submitError && (
+                      <p className="text-center text-xs text-red-400">
+                        Hubo un error al enviar. Inténtalo de nuevo o escríbeme directamente.
+                      </p>
+                    )}
 
                     <p className="text-center text-xs text-neutral-400 dark:text-neutral-600">
                       Respondo en menos de 24 horas · Sin compromiso
