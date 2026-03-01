@@ -65,7 +65,7 @@ export default function Hero() {
           className="text-5xl sm:text-6xl lg:text-[5.5rem] font-extrabold tracking-tight leading-none mb-5"
         >
           {/* ── CHANGE THIS to your name ── */}
-          <span className="text-gradient">Tu Nombre</span>
+          <span className="text-gradient">Sergio López</span>
         </motion.h1>
 
         {/* Title */}

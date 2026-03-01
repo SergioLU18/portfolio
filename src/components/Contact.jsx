@@ -8,26 +8,26 @@ const CONTACT_ITEMS = [
   {
     icon: FiMail,
     label: 'Email',
-    value: 'hola@tudominio.com',     // ← CHANGE THIS
-    href:  'mailto:hola@tudominio.com',
+    value: 'slopezurzaiz@gmail.com',
+    href:  'mailto:slopezurzaiz@gmail.com',
   },
   {
     icon: FiLinkedin,
     label: 'LinkedIn',
-    value: '/in/tu-perfil',          // ← CHANGE THIS
-    href:  'https://linkedin.com/in/tu-perfil',
+    value: '/in/slopezurzaiz/',   
+    href:  'https://linkedin.com/in/slopezurzaiz/',
   },
   {
     icon: FiGithub,
     label: 'GitHub',
-    value: '/tu-usuario',            // ← CHANGE THIS
-    href:  'https://github.com/tu-usuario',
+    value: '/SergioLU18',           
+    href:  'https://github.com/SergioLU18',
   },
   {
     icon: FiMessageCircle,
     label: 'WhatsApp',
-    value: '+52 (55) 1234-5678',     // ← CHANGE THIS
-    href:  'https://wa.me/5551234567',
+    value: '+52 999 3607 437', 
+    href:  'https://wa.me/529993607437',
   },
 ]
 
