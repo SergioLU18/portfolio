@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Remove default focus outline and add custom */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-400;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────── */
+@layer utilities {
+  /* Gradient text — accent color */
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Consistent section spacing */
+  .section {
+    @apply py-24 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Centered content wrapper */
+  .container-max {
+    @apply max-w-6xl mx-auto;
+  }
+
+  /* Section label (overline) */
+  .section-label {
+    @apply text-xs font-mono font-medium uppercase tracking-[0.2em] text-cyan-400;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414] rounded-xl transition-all duration-300;
+  }
+}
+
+/* ─── Custom scrollbar (webkit) ─────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}
+
+/* ─── Selection color ───────────────────────────────────── */
+::selection {
+  background: rgba(34, 211, 238, 0.2);
+  color: #22d3ee;
+}
